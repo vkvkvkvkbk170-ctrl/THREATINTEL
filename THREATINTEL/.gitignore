@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/*.db
+data/*.db-*
+uploads/*
+!uploads/.gitkeep
+reports/*
+!reports/.gitkeep
+static/vendor/chart.umd.js
+.pytest_cache/

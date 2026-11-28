@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import result_area %}
+{% block title %}Hash Scanner{% endblock %}
+{% block content %}
+<h1>Hash Scanner</h1>
+<p class="muted">Paste an MD5, SHA-1 or SHA-256 hash to look it up in VirusTotal.</p>
+<div class="card">
+  <form class="scan-form" id="hash-form" data-kind="hash" data-endpoint="/api/scan/hash" autocomplete="off">
+    <label class="field-label" for="hash-input">File hash</label>
+    <input class="input mono" type="text" id="hash-input" name="hash" placeholder="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" maxlength="200" spellcheck="false">
+    <p class="muted small">If VirusTotal has no record, the result is UNKNOWN. A missing record never means a file is safe.
+      {% if not vt_configured %}VirusTotal is NOT_CONFIGURED: add VT_API_KEY to the .env file.{% endif %}</p>
+    <button class="button" type="submit">Analyse hash</button>
+  </form>
+</div>
+{{ result_area() }}
+{% endblock %}

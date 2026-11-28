@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}System Diagnostics{% endblock %}
+{% block content %}
+<h1>System Diagnostics</h1>
+<p class="muted">Live checks of this computer: Python, libraries, folders, configuration and engines. Nothing here is cached.</p>
+
+{% if summary.fail %}
+<div class="banner bad" role="alert"><strong>{{ summary.fail }} problem(s) need attention.</strong> Fix the rows marked FAIL below, then reload this page.</div>
+{% else %}
+<div class="banner ok"><strong>Setup looks good.</strong> {{ summary.ok }} checks passed{% if summary.warn %}, {{ summary.warn }} warning(s){% endif %}.</div>
+{% endif %}
+
+<div class="grid">
+  <div class="card stat"><div class="stat-label">Passed</div><div class="stat-value green">{{ summary.ok }}</div></div>
+  <div class="card stat"><div class="stat-label">Failed</div><div class="stat-value red">{{ summary.fail }}</div></div>
+  <div class="card stat"><div class="stat-label">Warnings</div><div class="stat-value orange">{{ summary.warn }}</div></div>
+  <div class="card stat"><div class="stat-label">Optional / info</div><div class="stat-value muted">{{ summary.info }}</div></div>
+</div>
+
+{% for group, items in groups.items() %}
+<h2>{{ group }}</h2>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>
+    <tbody>
+      {% for c in items %}
+      <tr><td>{{ c.name }}</td>
+          <td><span class="badge {{ c.status }}">{{ c.label }}</span></td>
+          <td class="muted">{{ c.detail }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Dashboard{% endblock %} - {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">&#9672; {{ app_name }}<small>v{{ version }}</small></div>
+    <nav>
+      {% for m in modules %}
+      <a href="{{ m.path }}" class="{{ 'active' if current_path == m.path else '' }}">
+        <span class="num">{{ loop.index }}</span>
+        <span class="label">{{ m.title }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

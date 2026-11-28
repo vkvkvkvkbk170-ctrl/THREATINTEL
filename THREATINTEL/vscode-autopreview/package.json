@@ -1,0 +1,34 @@
+{
+  "name": "threatintel-autopreview",
+  "displayName": "THREATINTEL Auto Preview",
+  "description": "Starts the THREATINTEL server and shows the website inside VS Code (Simple Browser) as soon as the folder opens.",
+  "version": "1.0.0",
+  "publisher": "threatintel-local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "threatintel.openSite", "title": "THREATINTEL: Open website in VS Code" },
+      { "command": "threatintel.startServer", "title": "THREATINTEL: Start or restart the server" },
+      { "command": "threatintel.stopServer", "title": "THREATINTEL: Stop the server" }
+    ],
+    "configuration": {
+      "title": "THREATINTEL",
+      "properties": {
+        "threatintel.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the server and open the website when this folder is opened."
+        },
+        "threatintel.port": {
+          "type": "number",
+          "default": 0,
+          "description": "Port of the website. 0 means read PORT from the .env file (default 5000)."
+        }
+      }
+    }
+  }
+}

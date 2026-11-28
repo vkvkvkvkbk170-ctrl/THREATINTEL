@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<p class="muted">These values come from the <code>.env</code> file next to <code>run.py</code>. Edit that file and restart the site to change them. Secrets are never displayed here.</p>
+
+<h2>Application</h2>
+<div class="card table-wrap"><table>
+  {% for label, value in values %}<tr><th>{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}
+</table></div>
+
+<h2>Database</h2>
+<div class="card table-wrap"><table>
+  <tr><th>Status</th><td><span class="badge {{ 'ok' if db.ok else 'fail' }}">{{ 'OK' if db.ok else 'ERROR' }}</span> {{ db.error }}</td></tr>
+  <tr><th>File</th><td class="mono">{{ db.path }}</td></tr>
+  <tr><th>Size</th><td>{{ db.size_kb }} KB</td></tr>
+  <tr><th>Schema version</th><td>{{ db.schema_version }} (latest {{ db.latest_version }})</td></tr>
+  <tr><th>Stored scans</th><td>{{ db.scans }}</td></tr>
+</table></div>
+
+<h2>Detection engines</h2>
+<div class="card table-wrap"><table>
+  <thead><tr><th>Engine</th><th>Configuration</th><th>Details</th></tr></thead>
+  <tbody>
+  {% for i in integrations %}
+  <tr><td>{{ i.name }}</td><td><span class="badge {{ 'ok' if i.configured else 'warn' }}">{{ i.state }}</span></td><td class="muted">{{ i.detail }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="muted small">Test an engine on the <a href="/threat-intelligence">Threat Intelligence</a> page.</p>
+{% endblock %}

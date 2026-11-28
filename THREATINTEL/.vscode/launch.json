@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "THREATINTEL (debug Flask)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app.py",
+      "cwd": "${workspaceFolder}",
+      "env": { "THREATINTEL_NO_BROWSER": "1" },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

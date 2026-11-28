@@ -1,0 +1,3 @@
+# Optional extras. THREATINTEL works without them.
+# YARA scanning needs the yara-python package. It can be hard to install on some systems, so it is not installed automatically.
+# To enable it run:  pip install yara-python   and set YARA_RULES_PATH in the .env file.

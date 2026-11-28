@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<p class="muted">Download a PDF report for any stored scan. Each report holds the scan details, engine results, indicators, limitations and the standard disclaimer.</p>
+{% if total == 0 %}
+<div class="banner info">There are no scans yet, so there is nothing to report on. Run a scan first.</div>
+{% else %}
+<p class="muted small">Showing the latest {{ rows|length }} of {{ total }} scan(s). Older scans can be found in <a href="/history">Scan History</a>.</p>
+{% endif %}
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Report ID</th><th>Type</th><th>Submitted</th><th>Result</th><th>Date (UTC)</th><th></th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr><td class="mono">{{ report_id(r.id, r.created_at) }}</td><td>{{ r.scan_type }}</td><td class="clip">{{ r.subject }}</td>
+          <td><span class="badge cls-{{ r.classification }}">{{ r.classification }}</span></td><td class="muted">{{ r.created_at }}</td>
+          <td><a class="button secondary" href="/api/report/{{ r.id }}">Download PDF</a></td></tr>
+      {% else %}
+      <tr><td colspan="6" class="muted">No reports available.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Scan History{% endblock %}
+{% block content %}
+<h1>Scan History</h1>
+<p class="muted">Every scan is stored here. Search, filter, open details, delete records and export.</p>
+<div class="card">
+  <form class="filters" id="filters" autocomplete="off">
+    <input class="input" type="search" name="q" placeholder="Search name, URL or hash" maxlength="100" aria-label="Search">
+    <select class="input" name="type" aria-label="Scan type">
+      <option value="">All types</option><option value="file">File</option><option value="application">Application</option>
+      <option value="url">URL</option><option value="hash">Hash</option><option value="email">Email</option></select>
+    <select class="input" name="classification" aria-label="Detection status">
+      <option value="">All results</option><option>MALICIOUS</option><option>SUSPICIOUS</option><option>CLEAN</option><option>UNKNOWN</option><option>ERROR</option></select>
+    <select class="input" name="sort" aria-label="Sort by">
+      <option value="date">Sort: date</option><option value="type">Sort: type</option><option value="result">Sort: result</option><option value="detections">Sort: detections</option></select>
+    <select class="input" name="dir" aria-label="Order"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select>
+  </form>
+  <div class="row-between">
+    <span class="muted small" id="count" role="status"></span>
+    <span>
+      <a class="button secondary" id="export-csv" href="/api/history/export">Export CSV</a>
+      <a class="button secondary" id="export-json" href="/api/history/export?format=json">Export JSON</a>
+      <button class="button secondary" id="clear-all" type="button">Delete all</button>
+    </span>
+  </div>
+</div>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Submitted</th><th>SHA-256</th><th>Result</th><th>Detections</th><th>Engines</th><th>Status</th><th>Date (UTC)</th><th></th></tr></thead>
+    <tbody id="rows"><tr><td colspan="10" class="muted">Loading...</td></tr></tbody>
+  </table>
+</div>
+<div class="pager"><button class="button secondary" id="prev" type="button">Previous</button><span id="page-info" class="muted small"></span><button class="button secondary" id="next" type="button">Next</button></div>
+<div id="detail" class="result"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

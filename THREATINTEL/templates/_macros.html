@@ -1,0 +1,17 @@
+{% macro uploader(endpoint, extensions, max_mb, button) %}
+<div class="card">
+  <form class="scan-form" data-kind="upload" data-endpoint="{{ endpoint }}" data-max-mb="{{ max_mb }}" autocomplete="off">
+    <label class="field-label" for="file-input">Choose a file</label>
+    <input class="input" type="file" id="file-input" name="file" accept="{% for e in extensions %}.{{ e }}{{ ',' if not loop.last }}{% endfor %}">
+    <p class="muted small">Allowed: {% for e in extensions %}.{{ e }}{{ ', ' if not loop.last }}{% endfor %}. Maximum {{ max_mb }} MB.
+      The file is analysed statically and deleted right after the scan. It is never run, installed or extracted.</p>
+    <button class="button" type="submit">{{ button }}</button>
+  </form>
+</div>
+{% endmacro %}
+
+{% macro result_area() %}
+<div id="progress" class="progress" hidden><div class="bar"></div><span id="progress-text">Scanning...</span></div>
+<div id="error" class="banner bad" role="alert" hidden></div>
+<div id="result" class="result" aria-live="polite" hidden></div>
+{% endmacro %}

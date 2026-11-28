@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "THREATINTEL: Start server",
+      "type": "shell",
+      "command": "python3",
+      "args": ["run.py", "--no-browser"],
+      "windows": { "command": "py", "args": ["-3", "run.py", "--no-browser"] },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "threatintel",
+        "pattern": { "regexp": "^$" },
+        "background": { "activeOnStart": true, "beginsPattern": "THREATINTEL launcher", "endsPattern": "THREATINTEL_READY" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "THREATINTEL: Run tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "unittest", "discover", "-s", "tests", "-t", "."],
+      "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe", "args": ["-m", "unittest", "discover", "-s", "tests", "-t", "."] },
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

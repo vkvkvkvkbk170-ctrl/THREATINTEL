@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Cyber threat detection and analysis platform. Every number below is counted from real scan records.</p>
+
+{% if summary.fail %}
+<div class="banner bad"><strong>{{ summary.fail }} setup problem(s) found.</strong> Open <a href="/diagnostics">System Diagnostics</a> to see what to fix.</div>
+{% endif %}
+
+<div class="grid">
+  {% for label, value, cls in [
+      ("Total Files Scanned", stats.files, ""), ("Total Applications Scanned", stats.applications, ""),
+      ("Total URLs Scanned", stats.urls, ""), ("Total Hashes Analysed", stats.hashes, ""), ("Total Emails Analysed", stats.emails, ""),
+      ("Malicious Detections", stats.malicious, "red"), ("Suspicious Detections", stats.suspicious, "orange"),
+      ("Clean Results", stats.clean, "green"), ("Failed Scans", stats.failed, "muted")] %}
+  <div class="card stat"><div class="stat-label">{{ label }}</div><div class="stat-value {{ cls }}">{{ value }}</div></div>
+  {% endfor %}
+</div>
+
+{% if stats.total == 0 %}
+<div class="banner info">No scans yet. Start with the <a href="/hash-scanner">Hash Scanner</a> or the <a href="/file-scanner">File Scanner</a>. Charts fill in as you scan.</div>
+{% endif %}
+
+<div class="grid charts">
+  <div class="card"><h2 class="tight">Threat classification</h2><div class="chart-box" id="box-class"><canvas id="chart-class" aria-label="Threat classification chart"></canvas></div></div>
+  <div class="card"><h2 class="tight">Scans by type</h2><div class="chart-box" id="box-type"><canvas id="chart-type" aria-label="Scans by type chart"></canvas></div></div>
+  <div class="card wide"><h2 class="tight">Detection history (last 14 days)</h2><div class="chart-box tall" id="box-history"><canvas id="chart-history" aria-label="Detection history chart"></canvas></div></div>
+</div>
+
+<h2>Recent scan activity</h2>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Submitted</th><th>Result</th><th>Status</th><th>Date (UTC)</th></tr></thead>
+    <tbody>
+      {% for r in stats.recent %}
+      <tr><td><a href="/history?open={{ r.id }}">{{ r.id }}</a></td><td>{{ r.scan_type }}</td><td class="clip">{{ r.subject }}</td>
+          <td><span class="badge cls-{{ r.classification }}">{{ r.classification }}</span></td>
+          <td><span class="badge {{ 'fail' if r.analysis_status in ('FAILED', 'BLOCKED') else ('warn' if r.analysis_status == 'PARTIAL' else 'ok') }}">{{ r.analysis_status }}</span></td>
+          <td class="muted">{{ r.created_at }}</td></tr>
+      {% else %}
+      <tr><td colspan="6" class="muted">No scans have been run yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if chart_js %}<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>{% endif %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

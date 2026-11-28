@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import result_area %}
+{% block title %}Email Analyzer{% endblock %}
+{% block content %}
+<h1>Email Analyzer</h1>
+<p class="muted">Paste a suspicious email to check the sender, SPF/DKIM/DMARC results, hidden links, attachments and scam wording. Nothing is opened or downloaded.</p>
+<div class="card">
+  <form class="scan-form" data-kind="email" data-endpoint="/api/scan/email" autocomplete="off">
+    <label class="field-label" for="email-input">Email source or message text</label>
+    <textarea class="input mono" id="email-input" name="email" rows="14" maxlength="400000" spellcheck="false"
+      placeholder="Gmail: open the email, tap the three dots, choose Show original, then Copy to clipboard and paste it here."></textarea>
+    <p class="muted small">Pasting the full source gives the best result. Only the text is analysed. A passing result never proves an email is genuine.</p>
+    <button class="button" type="submit">Analyse email</button>
+  </form>
+</div>
+{{ result_area() }}
+{% endblock %}

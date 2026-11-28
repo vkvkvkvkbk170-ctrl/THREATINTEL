@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Threat Intelligence{% endblock %}
+{% block content %}
+<h1>Threat Intelligence</h1>
+<p class="muted">The detection engines THREATINTEL can use. Keys live in the <code>.env</code> file on this computer and are never shown or sent to the browser.</p>
+<div class="grid wide-grid">
+  {% for i in integrations %}
+  <div class="card integration" data-slug="{{ i.slug }}">
+    <div class="row-between"><h2 class="tight">{{ i.name }}</h2>
+      <span class="badge {{ 'ok' if i.configured else 'warn' }}">{{ i.state }}</span></div>
+    <p class="muted small">{{ i.detail }}</p>
+    <table>
+      <tr><th>Connection</th><td class="js-conn">{{ i.connection }}</td></tr>
+      <tr><th>Last check</th><td class="js-check">{{ i.last_check or 'never' }}</td></tr>
+      <tr><th>Last success</th><td class="js-success">{{ i.last_success or 'never' }}</td></tr>
+      <tr><th>Last error</th><td class="js-error">{{ i.last_error or 'none' }}</td></tr>
+      <tr><th>Limits</th><td>{{ i.limit }}</td></tr>
+    </table>
+    <button class="test-btn" type="button" data-slug="{{ i.slug }}">Test connection</button>
+    <span class="muted small js-msg" role="status"></span>
+  </div>
+  {% endfor %}
+</div>
+<div class="banner info">Results from these engines are never invented. If an engine is not configured, offline or rate limited, the scan says so
+  (NOT_CONFIGURED, API_ERROR, TIMEOUT, RATE_LIMITED) and the verdict stays UNKNOWN.</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/threat_intel.js') }}"></script>{% endblock %}
