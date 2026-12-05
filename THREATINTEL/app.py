@@ -1,9 +1,21 @@
-"""THREATINTEL - Flask application.
+﻿"""THREATINTEL - Flask application.
 
 Start with:  python run.py   (or use the OPEN_IN_VSCODE launcher). Plain `python app.py` also works.
 """
-import logging
 import os
+import sys
+from pathlib import Path
+
+if __name__ == "__main__" and sys.prefix == sys.base_prefix:
+    root = Path(__file__).resolve().parent
+    scripts = "Scripts" if os.name == "nt" else "bin"
+    executable = "python.exe" if os.name == "nt" else "python"
+    for environment in (".venv", "venv"):
+        project_python = root / environment / scripts / executable
+        if project_python.is_file():
+            os.execv(str(project_python), [str(project_python), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+import logging
 import secrets
 import threading
 import webbrowser
@@ -26,6 +38,8 @@ FRIENDLY = {400: "The request was not valid.", 404: "That page does not exist.",
 
 def create_app(overrides=None):
     app = Flask(__name__)
+    from ai_routes import ai_bp
+    app.register_blueprint(ai_bp)  # AI add-on
     app.config.from_object(Config)
     app.config["USER_AGENT"] = "THREATINTEL/1.0 (+defensive security tool)"
     if overrides:

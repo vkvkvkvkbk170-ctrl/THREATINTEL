@@ -9,7 +9,7 @@ from flask import Blueprint, Response, current_app, jsonify, render_template, re
 
 from database import db as database
 from database import models
-from integrations import clamav, record_status, safe_browsing, virustotal, yara_engine
+from integrations import clamav, malwarebazaar, metadefender, record_status, urlhaus, virustotal, yara_engine
 from scanner.application_scanner import scan_application
 from scanner.email_scanner import scan_email
 from scanner.file_scanner import scan_file
@@ -23,7 +23,7 @@ from utils.report_generator import build_pdf, report_id
 
 bp = Blueprint("main", __name__)
 log = logging.getLogger("threatintel")
-ENGINES = {"virustotal": virustotal, "clamav": clamav, "yara": yara_engine, "safe_browsing": safe_browsing}
+ENGINES = {"virustotal": virustotal, "metadefender": metadefender, "malwarebazaar": malwarebazaar, "urlhaus": urlhaus, "clamav": clamav, "yara": yara_engine}
 
 
 def scan_limit():
@@ -252,3 +252,41 @@ def api_integration_test(slug):
     record_status(slug, status, detail)
     row = next(r for r in integration_overview(models.integration_rows()) if r["slug"] == slug)
     return jsonify({"slug": slug, "status": status, "detail": detail, "integration": row})
+
+
+# ------------------------------------------------------------------ Device Scanner
+from scanner import device_scanner as ds  # noqa: E402
+
+
+@bp.route("/device-scanner")
+def device_scanner_page():
+    return render_template("device_scanner.html", presets=ds.preset_list())
+
+
+@bp.route("/api/device/start", methods=["POST"])
+@limiter.limit(scan_limit)
+def api_device_start():
+    data = request.get_json(silent=True) or {}
+    try:
+        job_id = ds.start_job(current_app._get_current_object(), str(data.get("kind", "")), str(data.get("preset", ""))[:30], str(data.get("path", ""))[:300])
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    return jsonify({"job": job_id})
+
+
+@bp.route("/api/device/job/<jid>")
+def api_device_job(jid):
+    job = ds.get_job(jid)
+    return (jsonify(job), 200) if job else (jsonify({"error": "Scan not found."}), 404)
+
+
+@bp.route("/api/device/quarantine", methods=["POST"])
+def api_device_quarantine():
+    data = request.get_json(silent=True) or {}
+    try:
+        dest = ds.quarantine(str(data.get("job", "")), int(data.get("id", 0)))
+    except (ValueError, TypeError) as exc:
+        return jsonify({"error": str(exc)}), 400
+    except OSError as exc:
+        return jsonify({"error": f"Could not move the file ({exc.__class__.__name__})."}), 500
+    return jsonify({"moved_to": dest})

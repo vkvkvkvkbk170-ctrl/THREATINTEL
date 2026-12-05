@@ -6,7 +6,7 @@ import sys
 from flask import current_app
 
 from database import db as database
-from integrations import clamav, safe_browsing, virustotal, yara_engine
+from integrations import clamav, malwarebazaar, metadefender, urlhaus, virustotal, yara_engine
 
 MODULES = [
     {"slug": "dashboard", "title": "Dashboard", "path": "/"},
@@ -20,6 +20,7 @@ MODULES = [
     {"slug": "reports", "title": "Reports", "path": "/reports"},
     {"slug": "settings", "title": "Settings", "path": "/settings"},
     {"slug": "diagnostics", "title": "System Diagnostics", "path": "/diagnostics"},
+    {"title": "Device Scanner", "path": "/device-scanner"},
 ]
 
 REQUIRED_LIBS = [  # (pip name, import name, what it is used for)
@@ -88,7 +89,7 @@ def run_checks():
     current = db["schema_version"] == db["latest_version"]
     add("Database", "Schema version", "ok" if current else "fail", "CURRENT" if current else "OUTDATED", f"{db['schema_version']} of {db['latest_version']}")
 
-    for st in (virustotal.status(), clamav.status(), yara_engine.status(), safe_browsing.status()):
+    for st in (virustotal.status(), metadefender.status(), malwarebazaar.status(), urlhaus.status(), clamav.status(), yara_engine.status()):
         configured = st["configured"]
         add("Detection engines", st["name"], "ok" if configured else "info", st["state"], st["detail"])
     return checks
@@ -101,7 +102,7 @@ def summarize(checks):
 def integration_overview(db_rows):
     """One row per engine for the Threat Intelligence and Settings pages. Never includes secrets."""
     rows = []
-    for st in (virustotal.status(), clamav.status(), yara_engine.status(), safe_browsing.status()):
+    for st in (virustotal.status(), metadefender.status(), malwarebazaar.status(), urlhaus.status(), clamav.status(), yara_engine.status()):
         rec = db_rows.get(st["slug"], {})
         rows.append({**st, "connection": rec.get("connection_status") or "NOT_CHECKED", "last_check": rec.get("last_check_at"),
                      "last_success": rec.get("last_success_at"), "last_error": rec.get("last_error") or ""})

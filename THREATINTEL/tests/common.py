@@ -23,7 +23,6 @@ class AppTestCase(unittest.TestCase):
             "DATA_DIR": self.tmp / "data",
             "DATABASE_PATH": str(self.tmp / "test.db"),
             "VT_API_KEY": "",
-            "SAFE_BROWSING_API_KEY": "",
             "RATELIMIT_ENABLED": False,
         }
         config.update(self.overrides)

@@ -21,6 +21,7 @@
   </div>
   {% endfor %}
 </div>
+<div class="banner info"><strong>URL checks still work without an API key.</strong> The URL scanner runs local risk checks and, when reachable, DNS, TLS, redirects, and domain-age checks. VirusTotal is optional; its result stays UNKNOWN until you provide a valid key in the project <code>.env</code> file and restart the app.</div>
 <div class="banner info">Results from these engines are never invented. If an engine is not configured, offline or rate limited, the scan says so
   (NOT_CONFIGURED, API_ERROR, TIMEOUT, RATE_LIMITED) and the verdict stays UNKNOWN.</div>
 {% endblock %}

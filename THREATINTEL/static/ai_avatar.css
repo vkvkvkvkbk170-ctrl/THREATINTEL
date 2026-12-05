@@ -1,0 +1,41 @@
+/* THREATINTEL mech avatar. Original design. Theme: data-theme="steel" (cyan) or "hazard" (orange). */
+#ti-avatar{--ti-a:#19d3ff;--ti-a-soft:rgba(25,211,255,.35);display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  padding:12px;margin-bottom:16px;border:1px solid #2b3a47;border-radius:10px;
+  background:linear-gradient(160deg,#0d141c,#18242f);color:#dbe7f0}
+#ti-avatar[data-theme="hazard"]{--ti-a:#ff9a1f;--ti-a-soft:rgba(255,154,31,.35)}
+#ti-avatar .ti-stage{width:170px;flex:0 0 auto}
+#ti-avatar svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 8px var(--ti-a-soft))}
+#ti-avatar .ti-panel{flex:1 1 220px;min-width:200px}
+#ti-avatar .ti-title{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--ti-a)}
+#ti-avatar .ti-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#ti-avatar select,#ti-avatar button{background:#0d141c;color:#dbe7f0;border:1px solid #3a4e5f;border-radius:6px;padding:5px 10px;font-size:.9rem}
+#ti-avatar button{cursor:pointer}
+#ti-avatar button:hover:not(:disabled){border-color:var(--ti-a);color:var(--ti-a)}
+#ti-avatar button:focus-visible,#ti-avatar select:focus-visible{outline:2px solid var(--ti-a);outline-offset:2px}
+#ti-avatar .ti-status{font-size:.82rem;color:#9fb3c4;min-height:1.2em}
+#ti-avatar .ti-caption{font-size:.9rem;margin-top:6px;white-space:pre-wrap}
+
+/* parts */
+#ti-avatar .st1{fill:#202c37} #ti-avatar .st2{fill:#34475a}
+#ti-avatar .ln{stroke:#0b1117;stroke-width:1.6;stroke-linejoin:round} #ti-avatar path.ln{fill:none}
+#ti-avatar .glow{fill:var(--ti-a)} #ti-avatar .glow-s{stroke:var(--ti-a);fill:none}
+#ti-avatar .ti-bot{animation:ti-float 4s ease-in-out infinite}
+#ti-avatar .ti-eye{transform-box:fill-box;transform-origin:center;animation:ti-blink 5s infinite}
+#ti-avatar .ti-ring{transform-box:fill-box;transform-origin:center;animation:ti-pulse 2.4s ease-in-out infinite}
+#ti-avatar .ti-bar{transform-box:fill-box;transform-origin:center;transform:scaleY(.12);transition:transform .06s linear}
+#ti-avatar .ti-jaw{transition:transform .06s linear}
+#ti-avatar.speaking .ti-head{animation:ti-nod .55s ease-in-out infinite alternate}
+#ti-avatar.speaking .ti-ring{animation-duration:.6s}
+@keyframes ti-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ti-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ti-pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.5}}
+@keyframes ti-talk{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes ti-nod{from{transform:translateY(0)}to{transform:translateY(2.5px)}}
+@media (prefers-reduced-motion:reduce){#ti-avatar *{animation:none!important}}
+
+/* depth */
+#ti-avatar .ti-stage{perspective:700px;transition:transform .15s ease-out;will-change:transform}
+#ti-avatar .ti-par-head,#ti-avatar .ti-par-sh,#ti-avatar .ti-par-body{transition:transform .15s ease-out}
+#ti-avatar .ti-ov{pointer-events:none}
+#ti-avatar .ti-dark{fill:#000;opacity:.24;pointer-events:none}
+#ti-avatar .ti-edge{stroke:#fff;stroke-opacity:.35;stroke-width:1.2;fill:none;pointer-events:none}

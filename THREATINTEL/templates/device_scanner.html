@@ -1,0 +1,36 @@
+﻿{% extends "base.html" %}
+{% block title %}Device Scanner{% endblock %}
+{% block content %}
+<h1>Device Scanner</h1>
+<p class="muted">Scans this computer only. Malware scan uses ClamAV and YARA on a folder you choose. Security checks only read settings and change nothing. Nothing is deleted automatically.</p>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/device_scanner.css') }}">
+<div class="card">
+  <h2>Scan my whole device</h2>
+  <p class="muted small">One click, no choices. Scans Downloads, Desktop, Documents, Temp and Startup (up to 3000 files, files over 25 MB skipped) and then runs all the security checks.</p>
+  <button class="button" type="button" id="ds-full">Scan whole device</button>
+</div>
+<div class="card">
+  <h2>1. Malware scan (viruses, trojans, worms, ransomware)</h2>
+  <label class="field-label" for="ds-preset">Folder</label>
+  <select class="input" id="ds-preset">
+    {% for p in presets %}<option value="{{ p.key }}">{{ p.label }} ({{ p.path }})</option>{% endfor %}
+  </select>
+  <label class="field-label" for="ds-path">Or type a folder path (optional, overrides the list)</label>
+  <input class="input mono" type="text" id="ds-path" placeholder="C:\Users\Varun\Downloads" maxlength="300" spellcheck="false">
+  <p class="muted small">Scans up to 500 files per run. Files over 25 MB are skipped.</p>
+  <button class="button" type="button" id="ds-malware">Start malware scan</button>
+</div>
+<div class="card">
+  <h2>2. Security and vulnerability checks</h2>
+  <p class="muted small">Defender, firewall, Windows updates, UAC, Remote Desktop, SMB1, BitLocker, risky open ports and vulnerable Python packages. Some checks need an administrator PowerShell to see everything.</p>
+  <button class="button" type="button" id="ds-vuln">Start security checks</button>
+</div>
+<div class="card" id="ds-status" hidden>
+  <div id="ds-progress">Starting...</div>
+  <div class="ds-bar"><div id="ds-fill"></div></div>
+</div>
+<div class="card" id="ds-results" hidden></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/device_scanner.js') }}"></script>
+{% endblock %}

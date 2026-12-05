@@ -1,7 +1,7 @@
 """One place that turns engine answers and static findings into MALICIOUS / SUSPICIOUS / CLEAN / UNKNOWN.
 
 Rules (strict on purpose):
-  * MALICIOUS  - ClamAV or Safe Browsing detected it, or VirusTotal engines flagged it at or above the threshold.
+  * MALICIOUS  - ClamAV detected it, or VirusTotal engines flagged it at or above the threshold.
   * SUSPICIOUS - fewer VirusTotal detections, a YARA match, or at least one high-severity static indicator.
   * CLEAN      - at least one engine returned real data with zero detections AND no static indicator of medium
                  severity or higher. A missing record or a failed engine never produces CLEAN.
@@ -24,7 +24,7 @@ def detection_counts(engines):
     for e in engines:
         if e.get("status") != "OK":
             continue
-        if e["engine"].startswith("VirusTotal"):
+        if e["engine"].startswith(("VirusTotal", "MetaDefender")):
             if e.get("total", 0) > 0:
                 answered += e["total"]
                 detections += e.get("malicious", 0)
@@ -38,16 +38,18 @@ def detection_counts(engines):
 def classify(engines, indicators, threshold=3):
     ok = [e for e in engines if e.get("status") == "OK"]
     by = {e["engine"]: e for e in ok}
-    vt = next((e for e in ok if e["engine"].startswith("VirusTotal")), None)
-    hard = [n for n in ("ClamAV", "Google Safe Browsing") if by.get(n, {}).get("verdict") == "DETECTED"]
+    vt = next((e for e in ok if e["engine"].startswith(("VirusTotal", "MetaDefender"))), None)
     top = max((SEVERITY_ORDER[i["severity"]] for i in indicators), default=0)
 
-    if hard:
-        return "MALICIOUS", "Detected by " + " and ".join(hard) + "."
+    if by.get("ClamAV", {}).get("verdict") == "DETECTED":
+        return "MALICIOUS", "Detected by ClamAV."
+    for _n in ("MalwareBazaar", "URLhaus"):
+        if by.get(_n, {}).get("verdict") == "DETECTED":
+            return "MALICIOUS", _n + " lists this as known malware."
     if vt and vt.get("malicious", 0) >= max(1, threshold):
-        return "MALICIOUS", f"{vt['malicious']} VirusTotal engines flagged this as malicious."
+        return "MALICIOUS", f"{vt['malicious']} {vt['engine']} sources flagged this as malicious."
     if vt and (vt.get("malicious", 0) or vt.get("suspicious", 0)):
-        return "SUSPICIOUS", f"VirusTotal reports {vt.get('malicious', 0)} malicious and {vt.get('suspicious', 0)} suspicious detections (below the malicious threshold of {threshold})."
+        return "SUSPICIOUS", f"{vt['engine']} reports {vt.get('malicious', 0)} malicious and {vt.get('suspicious', 0)} suspicious detections (below the malicious threshold of {threshold})."
     if by.get("YARA", {}).get("verdict") == "DETECTED":
         return "SUSPICIOUS", "A YARA rule matched: " + ", ".join(by["YARA"].get("matches", [])) + "."
     if top >= 3:

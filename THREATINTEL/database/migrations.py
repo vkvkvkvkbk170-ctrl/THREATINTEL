@@ -8,7 +8,6 @@ DEFAULT_PROVIDERS = [
     ("virustotal", "VirusTotal API"),
     ("clamav", "ClamAV"),
     ("yara", "YARA rules"),
-    ("safe_browsing", "Google Safe Browsing"),
 ]
 DEFAULT_SETTINGS = [("app_version", "1.0.0")]
 
@@ -41,7 +40,8 @@ CREATE INDEX IF NOT EXISTS idx_scans_sha256 ON scans(sha256);
 PRAGMA foreign_keys = ON;
 """
 
-MIGRATIONS = [(1, SCHEMA_V1), (2, SCHEMA_V2)]
+SCHEMA_V3 = "DELETE FROM api_integrations WHERE provider='safe_browsing';"
+MIGRATIONS = [(1, SCHEMA_V1), (2, SCHEMA_V2), (3, SCHEMA_V3)]
 LATEST = MIGRATIONS[-1][0]
 
 

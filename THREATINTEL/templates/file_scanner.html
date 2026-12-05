@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% from "_macros.html" import uploader, result_area %}
 {% block title %}File Scanner{% endblock %}
 {% block content %}
@@ -6,4 +6,5 @@
 <p class="muted">Upload a file for static analysis: hashes, file type from content, metadata, suspicious content and engine results.</p>
 {{ uploader("/api/scan/file", extensions, max_mb, "Scan file") }}
 {{ result_area() }}
+{% include "ai_widget.html" %}
 {% endblock %}

@@ -1,4 +1,4 @@
-"""URL Scanner: heuristics, DNS, TLS, redirects (SSRF-safe), domain age, VirusTotal, Safe Browsing. Site content is never downloaded."""
+"""URL Scanner: heuristics, DNS, TLS, redirects (SSRF-safe), domain age, and VirusTotal. Site content is never downloaded."""
 import re
 import socket
 import ssl

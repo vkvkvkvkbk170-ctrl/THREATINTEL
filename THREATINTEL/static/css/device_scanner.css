@@ -1,0 +1,5 @@
+  .ds-badge{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:.75rem;margin-right:8px;text-transform:uppercase}
+  .ds-high{background:#c0392b}.ds-medium{background:#d68910}.ds-low{background:#2e86c1}.ds-info{background:#7f8c8d}.ds-ok{background:#239b56}
+  .ds-row{padding:10px 0;border-top:1px solid rgba(127,127,127,.25)}
+  .ds-row:first-child{border-top:0}.ds-bar{height:8px;background:rgba(127,127,127,.25);border-radius:4px;overflow:hidden;margin:8px 0}
+  .ds-bar>div{height:100%;background:#2e86c1;width:0;transition:width .3s}

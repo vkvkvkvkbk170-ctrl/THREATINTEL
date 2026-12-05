@@ -39,8 +39,8 @@ class Config:
 
     # Integrations (values are never displayed anywhere)
     VT_API_KEY = os.getenv("VT_API_KEY", "").strip()
-    VT_RATE_PER_MIN = _int("VT_RATE_PER_MIN", 4)          # free VirusTotal keys allow 4 per minute
-    SAFE_BROWSING_API_KEY = os.getenv("SAFE_BROWSING_API_KEY", "").strip()
+    ABUSECH_API_KEY = os.getenv("ABUSECH_API_KEY", "").strip()
+    MD_API_KEY = os.getenv("MD_API_KEY", "").strip()          # free VirusTotal keys allow 4 per minute
     CLAMAV_HOST = os.getenv("CLAMAV_HOST", "").strip()      # clamd network daemon
     CLAMAV_PORT = _int("CLAMAV_PORT", 3310)
     CLAMAV_PATH = os.getenv("CLAMAV_PATH", "").strip()      # or the full path to clamscan(.exe)

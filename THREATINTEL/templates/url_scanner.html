@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% from "_macros.html" import result_area %}
 {% block title %}URL Scanner{% endblock %}
 {% block content %}
@@ -14,4 +14,5 @@
   </form>
 </div>
 {{ result_area() }}
+{% include "ai_widget.html" %}
 {% endblock %}

@@ -5,7 +5,7 @@ from pathlib import Path
 from flask import current_app
 
 from database import models
-from integrations import clamav, safe_browsing, virustotal, yara_engine
+from integrations import clamav, virustotal, yara_engine
 from scanner.classification import DISCLAIMER, analysis_status, classify, detection_counts
 
 
@@ -35,16 +35,40 @@ def purge_old_uploads():
     return removed
 
 
+def _hash_engines(sha256):
+    """VirusTotal, then MetaDefender, then MalwareBazaar. Stops at the first engine that answers."""
+    from integrations import malwarebazaar, metadefender
+    out = []
+    for fn in (virustotal.lookup_hash, metadefender.lookup_hash, malwarebazaar.lookup_hash):
+        r = fn(sha256)
+        if r["status"] == "NOT_CONFIGURED" and out:
+            continue
+        out.append(r)
+        if r["status"] == "OK":
+            break
+    return out
+
+
 def file_engines(path, sha256, use_yara=True):
     """Hash lookup at VirusTotal plus ClamAV (and YARA). Statuses are reported honestly."""
-    engines = [virustotal.lookup_hash(sha256), clamav.scan_file(path)]
+    engines = _hash_engines(sha256) + [clamav.scan_file(path)]
     if use_yara:
         engines.append(yara_engine.scan_file(path))
     return engines
 
 
 def url_engines(url):
-    return [virustotal.lookup_url(url), safe_browsing.lookup_url(url)]
+    """VirusTotal, then MetaDefender (URL), then URLhaus. Stops at the first engine that answers."""
+    from integrations import metadefender_url, urlhaus
+    out = []
+    for fn in (virustotal.lookup_url, metadefender_url.lookup_url, urlhaus.lookup_url):
+        r = fn(url)
+        if r["status"] == "NOT_CONFIGURED" and out:
+            continue
+        out.append(r)
+        if r["status"] == "OK":
+            break
+    return out
 
 
 def new_result(scan_type, subject, sha256=None):
@@ -62,7 +86,7 @@ def finish(result, engines, indicators, extra_summary=""):
     result.update(classification=classification, detection_count=detections, engine_total=answered,
                   analysis_status=analysis_status(engines), limitations=DISCLAIMER,
                   engines_used=[e["engine"] for e in engines if e["status"] == "OK"])
-    vt = next((e for e in engines if e["engine"].startswith("VirusTotal") and e["status"] == "OK"), None)
+    vt = next((e for e in engines if e["engine"].startswith(("VirusTotal", "MetaDefender")) and e["status"] == "OK"), None)
     result["detections"] = vt.get("detections", []) if vt else []
     result["summary"] = (why + (" " + extra_summary if extra_summary else "")).strip()
     for e in engines:

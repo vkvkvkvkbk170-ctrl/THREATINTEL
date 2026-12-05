@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* THREATINTEL theme: full-page photo backgrounds, glass panels, soft cyan glow. */
+:root {
+  --ti-bg: #05080f;
+  --ti-cyan: #3ee0ff;
+  --ti-glass: rgba(8, 16, 30, .62);
+  --ti-edge: rgba(62, 224, 255, .22);
+}
+
+html { background: var(--ti-bg) !important; }
+body { background: transparent !important; position: relative; min-height: 100vh; }
+
+/* the photo, fixed behind everything */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+/* darkening veil so text stays readable on every photo */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(62,224,255,.10), transparent 55%),
+    linear-gradient(180deg, rgba(5,8,15,.55) 0%, rgba(5,8,15,.82) 100%);
+}
+
+html[data-bg="dashboard"] body::before { background-image: url("/static/img/bg/dashboard.jpg"); }
+html[data-bg="file-scanner"] body::before { background-image: url("/static/img/bg/file-scanner.jpg"); }
+html[data-bg="application-scanner"] body::before { background-image: url("/static/img/bg/application-scanner.jpg"); }
+html[data-bg="url-scanner"] body::before { background-image: url("/static/img/bg/url-scanner.jpg"); }
+html[data-bg="hash-scanner"] body::before { background-image: url("/static/img/bg/hash-scanner.jpg"); }
+html[data-bg="email-analyzer"] body::before { background-image: url("/static/img/bg/email-analyzer.jpg"); }
+html[data-bg="threat-intelligence"] body::before { background-image: url("/static/img/bg/threat-intelligence.jpg"); }
+html[data-bg="history"] body::before { background-image: url("/static/img/bg/history.jpg"); }
+html[data-bg="reports"] body::before { background-image: url("/static/img/bg/reports.jpg"); }
+html[data-bg="settings"] body::before { background-image: url("/static/img/bg/settings.jpg"); }
+html[data-bg="diagnostics"] body::before { background-image: url("/static/img/bg/diagnostics.jpg"); }
+html[data-bg="device-scanner"] body::before { background-image: url("/static/img/bg/device-scanner.jpg"); }
+html[data-bg="default"] body::before { background-image: url("/static/img/bg/default.jpg"); }
+
+/* let the photo show through the usual page containers */
+main, .main, .content, .container, .page, #content, #main, .wrapper { background: transparent !important; }
+
+/* glass panels */
+.card, .panel, .box, .stat, .stat-card, .widget, .result, .results, .tile, .kpi,
+section.card, .table-wrap, .engine, .engine-card, .metric {
+  background: var(--ti-glass) !important;
+  border: 1px solid var(--ti-edge) !important;
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* sidebar and top bar */
+aside, .sidebar, nav.sidebar, .topbar, header.topbar {
+  background: rgba(5, 10, 20, .72) !important;
+  border-color: var(--ti-edge) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* headings: wider tracking and a faint glow */
+h1, h2 {
+  letter-spacing: .02em;
+  text-shadow: 0 0 22px rgba(62,224,255,.35);
+}
+
+/* tables stay readable */
+table { background: transparent; }
+th { background: rgba(62,224,255,.08) !important; }
+td, th { border-color: rgba(255,255,255,.08) !important; }
+
+/* inputs */
+input, select, textarea {
+  background: rgba(3, 8, 16, .7) !important;
+  border: 1px solid var(--ti-edge) !important;
+  color: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--ti-cyan); outline-offset: 1px;
+}
+
+/* browsers without backdrop-filter get a more solid panel */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .panel, .box, .stat, .stat-card, .widget, .result, .results, .tile, .kpi { background: rgba(8,16,30,.9) !important; }
+}
+
+body { font-family: 'Inter', sans-serif; }

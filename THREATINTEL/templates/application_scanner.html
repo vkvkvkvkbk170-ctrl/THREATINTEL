@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% from "_macros.html" import uploader, result_area %}
 {% block title %}Application Scanner{% endblock %}
 {% block content %}
@@ -6,4 +6,5 @@
 <p class="muted">Static inspection of Windows programs (EXE, DLL, MSI, SYS), Android apps (APK) and Java programs (JAR). The program is never run or installed.</p>
 {{ uploader("/api/scan/application", extensions, max_mb, "Scan application") }}
 {{ result_area() }}
+{% include "ai_widget.html" %}
 {% endblock %}

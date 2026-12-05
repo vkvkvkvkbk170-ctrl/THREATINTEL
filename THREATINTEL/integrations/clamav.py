@@ -67,7 +67,7 @@ def scan_file(path):
             if text.endswith("OK"):
                 return engine_result(NAME, "OK", "ClamAV found nothing. This does not prove the file is safe.", verdict="NO_DETECTION", signature=None)
             return engine_result(NAME, "API_ERROR", f"Unexpected ClamAV answer: {text[:120]}", signature=None)
-        proc = subprocess.run([cfg["CLAMAV_PATH"], "--no-summary", "--stdout", str(path)], capture_output=True, text=True,
+        proc = subprocess.run([cfg["CLAMAV_PATH"], "--no-summary", "--stdout", "--max-filesize=1000M", "--max-scansize=1000M", str(path)], capture_output=True, text=True,
                               timeout=float(cfg.get("SCAN_TIMEOUT", 30)) * 2, shell=False)
         out = (proc.stdout or "").strip()
         if proc.returncode == 1 and "FOUND" in out:

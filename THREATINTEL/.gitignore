@@ -11,3 +11,11 @@ reports/*
 !reports/.gitkeep
 static/vendor/chart.umd.js
 .pytest_cache/
+*.bak
+*.bak2
+*.bak*
+*.before_*
+instance/
+t.json
+.vscode/
+patch_*.py

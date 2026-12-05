@@ -135,8 +135,7 @@ def fetch_chart_js():
 
 
 def hint_missing_keys():
-    wanted = [("VT_API_KEY", "VirusTotal", "https://www.virustotal.com (profile -> API key)"),
-              ("SAFE_BROWSING_API_KEY", "Google Safe Browsing", "Google Cloud console (Safe Browsing API)")]
+    wanted = [("VT_API_KEY", "VirusTotal", "https://www.virustotal.com (profile -> API key)")]
     missing = [(n, u) for k, n, u in wanted if not read_env_value(k)]
     if missing:
         say("  Optional API keys not set (the app still works with its built-in checks):")
